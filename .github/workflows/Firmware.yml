@@ -1,0 +1,44 @@
+# สร้างไฟล์เฟิร์มแวร์เกจ (.bin) บน GitHub — ไม่ต้อง Build บนคอมพิวเตอร์
+# ใช้: แท็บ Actions -> "Build Firmware" -> Run workflow -> รอ ~10 นาที -> โหลด artifact "firmware-cyd" (ไฟล์ ST7789) หรือ "firmware-cyd_ili" (ILI9341)
+# ครั้งแรก (หรือหลังเปลี่ยนตารางพาร์ทิชัน) แฟลช merged.bin ที่ 0x0 ทาง USB ; ครั้งต่อไปอัปเดตผ่าน Wi-Fi (OTA) ด้วย firmware.bin: แอป ตั้งค่า > เฟิร์มแวร์เกจ > เปิด Wi-Fi > เบราว์เซอร์ http://192.168.4.1
+name: Build Firmware
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+jobs:
+  fw:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        env: [cyd, cyd_ili]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install platformio
+      - run: pio run -e ${{ matrix.env }}
+      - name: ตรวจขนาดเฟิร์มแวร์เทียบช่อง OTA (1.75 MB = 0x1C0000)
+        run: |
+          S=$(stat -c%s .pio/build/${{ matrix.env }}/firmware.bin)
+          echo "firmware.bin = $S bytes (ช่อง OTA = 1835008)"
+          echo "### ${{ matrix.env }}: firmware.bin $S / 1835008 bytes ($((S*100/1835008))%)" >> "$GITHUB_STEP_SUMMARY"
+          [ "$S" -le 1835008 ] || { echo "::error::เฟิร์มแวร์ใหญ่เกินช่อง OTA -> ลดขนาดภาพ/ฟอนต์ที่ฝังในเฟิร์มแวร์"; exit 1; }
+      - name: รวมเป็นไฟล์เดียว (flash ที่ address 0x0)
+        run: |
+          set -e
+          B=.pio/build/${{ matrix.env }}
+          BOOT=$(find ~/.platformio/packages -name boot_app0.bin | head -1)
+          [ -n "$BOOT" ] || { echo "ไม่พบ boot_app0.bin"; exit 1; }
+          ESPTOOL=$(find ~/.platformio/packages/tool-esptoolpy -name esptool.py | head -1)
+          echo "boot_app0 = $BOOT"; echo "esptool = $ESPTOOL"
+          python "$ESPTOOL" --chip esp32 merge_bin -o $B/merged.bin --flash_mode dio --flash_freq 40m --flash_size 4MB 0x1000 $B/bootloader.bin 0x8000 $B/partitions.bin 0xe000 "$BOOT" 0x10000 $B/firmware.bin
+          ls -l $B/*.bin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-${{ matrix.env }}
+          path: |
+            .pio/build/${{ matrix.env }}/firmware.bin
+            .pio/build/${{ matrix.env }}/merged.bin
