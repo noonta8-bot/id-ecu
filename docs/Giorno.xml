@@ -1,0 +1,617 @@
+<ADXFORMAT version="1.01">
+  <!-- Written 09/03/2023 16:51:43 -->
+  <ADXHEADER>
+    <guid>52a4b006-d43a-4f27-8f32-3b9fa47a45f4</guid>
+    <flags>0x10000</flags>
+    <objectcount>40</objectcount>
+    <userversion>1.0</userversion>
+    <author>ADXNEWEDIT</author>
+    <baud>10400</baud>
+    <DEFAULTS datasizeinbits="16" sigdigits="2" outputtype="3" baud="0" signed="0" lsbfirst="0" float="0" />
+    <connectcmd>K-LINE</connectcmd>
+    <monitorcmd>MONITOR</monitorcmd>
+    <disconnectcmd>DISCONNECT_COM</disconnectcmd>
+  </ADXHEADER>
+  <ADXBITMASK id="HONDAq" idhash="0x0F604606" title="ECM">
+    <flags>0x10000</flags>
+    <truestring>_HONDA_</truestring>
+    <falsestring>_HONDA_</falsestring>
+    <ALARMONSET color="0x000000FF" />
+    <ALARMONNOTSET color="0x0000FF00" />
+    <packetoffset>0x09</packetoffset>
+    <bitop>AND</bitop>
+  </ADXBITMASK>
+  <ADXVALUE id="-ECM-" idhash="0x50139B35" title="ECM">
+    <packetoffset>0x00</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="0.000000" high="255.000000" />
+    <alarms low="0.000000" high="255.000000" />
+    <digcount>2</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXDASHBOARD id="REMAPNMCHONBURI" idhash="0x4415440C" title="REMAP NM CHONBURI">
+    <bkgrndcolor>0x00000000</bkgrndcolor>
+    <entrycount>10</entrycount>
+    <ADXDGENTRY gaugetype="0" itemidhash="0xCD0CD1DB" left="21" top="0" right="42" bottom="100" arcmax="320" bkgndcolor="0x00010001" titlecolor="0x000000FF" unitscolor="0x000000FF" bordercolor="0x00000000" facecolor="0x00010001" majtickcolor="0x0000FFFF" ticktxtnormcolor="0x00FF0000" minvaltxtcolor="0x00FFFF00" maxvaltxtcolor="0x000000FF" />
+    <ADXDGENTRY gaugetype="1" itemidhash="0xCD0CD1DB" left="42" top="50" right="56" bottom="100" bkgndcolor="0x00000000" titlecolor="0x000000FF" unitscolor="0x000000FF" bordercolor="0x000000FF" />
+    <ADXDGENTRY gaugetype="1" itemidhash="0x02D8349A" left="56" top="0" right="70" bottom="50" bkgndcolor="0x00000000" titlecolor="0x000000FF" unitscolor="0x000000FF" bordercolor="0x00FF0000" />
+    <ADXDGENTRY gaugetype="1" itemidhash="0xAF108E19" left="56" top="50" right="70" bottom="100" bkgndcolor="0x00010001" titlecolor="0x000000FF" unitscolor="0x000000FF" bordercolor="0x000000FF" />
+    <ADXDGENTRY gaugetype="1" itemidhash="0x8A3872C7" left="70" top="50" right="84" bottom="100" bkgndcolor="0x00000000" titlecolor="0x000000FF" unitscolor="0x000000FF" bordercolor="0x000000FF" />
+    <ADXDGENTRY gaugetype="1" itemidhash="0x6BBCABE3" left="42" top="0" right="56" bottom="50" bkgndcolor="0x00000000" titlecolor="0x000000FF" unitscolor="0x000000FF" bordercolor="0x00FF0000" />
+    <ADXDGENTRY gaugetype="1" itemidhash="0x03C3E531" left="84" top="0" right="98" bottom="50" bkgndcolor="0x00000000" titlecolor="0x000000FF" unitscolor="0x000000FF" bordercolor="0x00FF0000" />
+    <ADXDGENTRY gaugetype="1" itemidhash="0xFD97A650" left="70" top="0" right="84" bottom="50" bkgndcolor="0x00000000" titlecolor="0x000000FF" unitscolor="0x000000FF" bordercolor="0x00FF0000" />
+    <ADXDGENTRY gaugetype="0" itemidhash="0x6BBCABE3" left="0" top="0" right="21" bottom="100" arcmax="320" bkgndcolor="0x00000000" titlecolor="0x000000FF" unitscolor="0x000000FF" bordercolor="0x00000000" facecolor="0x00000000" majtickcolor="0x0000FFFF" ticktxtnormcolor="0x00FF0000" minvaltxtcolor="0x00FFFF00" maxvaltxtcolor="0x000000FF" />
+    <ADXDGENTRY gaugetype="1" itemidhash="0x4EF22E54" left="84" top="50" right="98" bottom="100" bkgndcolor="0x00000000" titlecolor="0x000000FF" unitscolor="0x0000FFFF" bordercolor="0x000000FF" alarmlowcolor="0x00FFFF00" />
+  </ADXDASHBOARD>
+  <ADXVALUE id="IAT" idhash="0xCD66CE5B" title=" IAT">
+    <parentcmdidhash>0x3C7892FA</parentcmdidhash>
+    <packetoffset>0x10</packetoffset>
+    <range low="0.000000" high="255.000000" />
+    <alarms low="0.000000" high="255.000000" />
+    <digcount>2</digcount>
+    <outputtype>3</outputtype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXMONITOR id="MONITOR2" idhash="0xF9C5ADFD" title="Monitor2">
+    <mainbkgcolor>0x00000000</mainbkgcolor>
+    <plotbkgcolor>0x00C0C0C0</plotbkgcolor>
+    <plotoutlinecolor>0x00000000</plotoutlinecolor>
+    <titlecolor>0x00000000</titlecolor>
+    <timeaxiscolor>0x00000000</timeaxiscolor>
+    <entrycount>2</entrycount>
+    <ADXMONSERIES linecolor="0x0000FF" axiscolor="0x0000FF" itemidhash="0x4EF22E54" />
+    <ADXMONSERIES linecolor="0x00FFFF" axiscolor="0x00FFFF" itemidhash="0xAF108E19" />
+  </ADXMONITOR>
+  <ADXVALUE id="KM/H" idhash="0xA091A179" title="KM/H">
+    <desc>for calculate this byte to time inj&#013;&#010;like Honda flasher&#013;&#010;set 16 bit and  k conversion =  X/250.054&#013;&#010;output digit 3 min 0 max 12&#013;&#010;1.144 ms is death time injector</desc>
+    <parentcmdidhash>0x3C7892FA</parentcmdidhash>
+    <units>Km/h</units>
+    <packetoffset>0x04</packetoffset>
+    <range low="0.000000" high="180.000000" />
+    <alarms low="0.000000" high="120.000000" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <datatype>5</datatype>
+    <unittype>6</unittype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXLOOKUPTABLE id="AF....." idhash="0x5E432EDA" title="AF">
+    <inputtype>3</inputtype>
+    <outputtype>3</outputtype>
+    <lookupmode>0</lookupmode>
+    <entrycount>10</entrycount>
+    <tableentry input="0.000000" output="20.000000" />
+    <tableentry input="0.020000" output="18.000000" />
+    <tableentry input="0.040000" output="17.000000" />
+    <tableentry input="0.100000" output="16.000000" />
+    <tableentry input="0.350000" output="15.000000" />
+    <tableentry input="0.700000" output="14.000000" />
+    <tableentry input="0.800000" output="13.000000" />
+    <tableentry input="0.900000" output="12.000000" />
+    <tableentry input="0.950000" output="11.000000" />
+    <tableentry input="1.000000" output="10.000000" />
+  </ADXLOOKUPTABLE>
+  <ADXLOOKUPTABLE id="IDECM0000" idhash="0x0EC58773" title="ID ECM">
+    <inputtype>0</inputtype>
+    <outputtype>4</outputtype>
+    <lookupmode>1</lookupmode>
+    <entrycount>1</entrycount>
+    <tableentry input="0.000000" output="0000" />
+  </ADXLOOKUPTABLE>
+  <ADXBITMASK id="ID2..........." idhash="0x1DE6B2DB" title="ID2">
+    <parentcmdidhash>0xB79D97AA</parentcmdidhash>
+    <truestring>ON</truestring>
+    <falsestring>yes</falsestring>
+    <ALARMONSET color="0x000000FF" />
+    <ALARMONNOTSET color="0x0000FF00" />
+    <packetoffset>0x09</packetoffset>
+    <operand>0x00000011</operand>
+    <bitop>XOR</bitop>
+  </ADXBITMASK>
+  <ADXVALUE id="ID  ECMCM" idhash="0x86263B2C" title="ID  ECM">
+    <parentcmdidhash>0x00000020</parentcmdidhash>
+    <packetoffset>0x08</packetoffset>
+    <sizeinbits>32</sizeinbits>
+    <range low="0.000000" high="9999999.000000" />
+    <alarms low="0.000000" high="255.000000" />
+    <digcount>6</digcount>
+    <outputtype>0</outputtype>
+    <MATH equation="X" lookupidhash="0x0EC58773">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="Duty" idhash="0xAF108E19" title="INJ-%">
+    <parentcmdidhash>0x3C7892FA</parentcmdidhash>
+    <units>Duty%</units>
+    <packetoffset>0x14</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="0.000000" high="100.000000" />
+    <alarms low="0.000000" high="80.000000" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <datatype>52</datatype>
+    <unittype>68</unittype>
+    <MATH equation="(X*Y) *.00083333">
+      <VAR varID="X" type="link" linkIDHash="0x2D8349A" />
+      <VAR varID="Y" type="link" linkIDHash="0xCD0CD1DB" />
+    </MATH>
+  </ADXVALUE>
+  <ADXMONITOR id="MONITOR_1" idhash="0x38B486DF" title="Monitor">
+    <mainbkgcolor>0x00FFFFFF</mainbkgcolor>
+    <plotbkgcolor>0x00F0F0F0</plotbkgcolor>
+    <plotoutlinecolor>0x00000000</plotoutlinecolor>
+    <titlecolor>0x00000000</titlecolor>
+    <timeaxiscolor>0x00000000</timeaxiscolor>
+    <entrycount>2</entrycount>
+    <ADXMONSERIES linecolor="0x0000FF" axiscolor="0x0000FF" itemidhash="0xCD0CD1DB" />
+    <ADXMONSERIES linecolor="0x00FF00" axiscolor="0x00FF00" itemidhash="0x6BBCABE3" />
+  </ADXMONITOR>
+  <ADXHISTOGRAM id="AFR" idhash="0xCD13BC7B" title="AFR">
+    <parentcmdidhash>0x8F5F6467</parentcmdidhash>
+    <rows>29</rows>
+    <cols>25</cols>
+    <xmin>0.000000</xmin>
+    <xmax>0.000000</xmax>
+    <ymin>0.000000</ymin>
+    <ymax>0.000000</ymax>
+    <rowval index="0" val="800.000000" />
+    <rowval index="1" val="1000.000000" />
+    <rowval index="2" val="1100.000000" />
+    <rowval index="3" val="1200.000000" />
+    <rowval index="4" val="1300.000000" />
+    <rowval index="5" val="1400.000000" />
+    <rowval index="6" val="1500.000000" />
+    <rowval index="7" val="1600.000000" />
+    <rowval index="8" val="1800.000000" />
+    <rowval index="9" val="2000.000000" />
+    <rowval index="10" val="2250.000000" />
+    <rowval index="11" val="2500.000000" />
+    <rowval index="12" val="2750.000000" />
+    <rowval index="13" val="3000.000000" />
+    <rowval index="14" val="3250.000000" />
+    <rowval index="15" val="3500.000000" />
+    <rowval index="16" val="3700.000000" />
+    <rowval index="17" val="4000.000000" />
+    <rowval index="18" val="4250.000000" />
+    <rowval index="19" val="4500.000000" />
+    <rowval index="20" val="5000.000000" />
+    <rowval index="21" val="5500.000000" />
+    <rowval index="22" val="6000.000000" />
+    <rowval index="23" val="7000.000000" />
+    <rowval index="24" val="8000.000000" />
+    <rowval index="25" val="9000.000000" />
+    <rowval index="26" val="10000.000000" />
+    <rowval index="27" val="11000.000000" />
+    <rowval index="28" val="12000.000000" />
+    <colval index="0" val="0.000000" />
+    <colval index="1" val="0.400000" />
+    <colval index="2" val="0.800000" />
+    <colval index="3" val="1.200000" />
+    <colval index="4" val="1.400000" />
+    <colval index="5" val="1.700000" />
+    <colval index="6" val="2.300000" />
+    <colval index="7" val="3.400000" />
+    <colval index="8" val="5.000000" />
+    <colval index="9" val="6.700000" />
+    <colval index="10" val="8.400000" />
+    <colval index="11" val="10.500000" />
+    <colval index="12" val="12.400000" />
+    <colval index="13" val="14.800000" />
+    <colval index="14" val="18.799999" />
+    <colval index="15" val="22.799999" />
+    <colval index="16" val="26.799999" />
+    <colval index="17" val="31.799999" />
+    <colval index="18" val="36.900002" />
+    <colval index="19" val="41.900002" />
+    <colval index="20" val="46.799999" />
+    <colval index="21" val="51.799999" />
+    <colval index="22" val="59.700001" />
+    <colval index="23" val="72.500000" />
+    <colval index="24" val="72.500000" />
+    <historysize>100</historysize>
+    <xidhash>0x6BBCABE3</xidhash>
+    <yidhash>0xCD0CD1DB</yidhash>
+    <zidhash>0x4EF22E54</zidhash>
+  </ADXHISTOGRAM>
+  <ADXHISTOGRAM id="SPARKADVANCE_1" idhash="0x4879022E" title="SPARK ADVANCE">
+    <rows>29</rows>
+    <cols>25</cols>
+    <xmin>0.000000</xmin>
+    <xmax>0.000000</xmax>
+    <ymin>0.000000</ymin>
+    <ymax>0.000000</ymax>
+    <rowval index="0" val="800.000000" />
+    <rowval index="1" val="1000.000000" />
+    <rowval index="2" val="1100.000000" />
+    <rowval index="3" val="1200.000000" />
+    <rowval index="4" val="1300.000000" />
+    <rowval index="5" val="1400.000000" />
+    <rowval index="6" val="1500.000000" />
+    <rowval index="7" val="1600.000000" />
+    <rowval index="8" val="1800.000000" />
+    <rowval index="9" val="2000.000000" />
+    <rowval index="10" val="2250.000000" />
+    <rowval index="11" val="2500.000000" />
+    <rowval index="12" val="2750.000000" />
+    <rowval index="13" val="3000.000000" />
+    <rowval index="14" val="3250.000000" />
+    <rowval index="15" val="3500.000000" />
+    <rowval index="16" val="3750.000000" />
+    <rowval index="17" val="4000.000000" />
+    <rowval index="18" val="4250.000000" />
+    <rowval index="19" val="4500.000000" />
+    <rowval index="20" val="5000.000000" />
+    <rowval index="21" val="5500.000000" />
+    <rowval index="22" val="6000.000000" />
+    <rowval index="23" val="7000.000000" />
+    <rowval index="24" val="8000.000000" />
+    <rowval index="25" val="9000.000000" />
+    <rowval index="26" val="10000.000000" />
+    <rowval index="27" val="11000.000000" />
+    <rowval index="28" val="12000.000000" />
+    <colval index="0" val="0.000000" />
+    <colval index="1" val="0.400000" />
+    <colval index="2" val="0.800000" />
+    <colval index="3" val="1.200000" />
+    <colval index="4" val="1.400000" />
+    <colval index="5" val="1.700000" />
+    <colval index="6" val="2.300000" />
+    <colval index="7" val="3.400000" />
+    <colval index="8" val="5.000000" />
+    <colval index="9" val="6.700000" />
+    <colval index="10" val="8.400000" />
+    <colval index="11" val="10.500000" />
+    <colval index="12" val="12.400000" />
+    <colval index="13" val="14.800000" />
+    <colval index="14" val="18.799999" />
+    <colval index="15" val="22.799999" />
+    <colval index="16" val="26.799999" />
+    <colval index="17" val="31.799999" />
+    <colval index="18" val="36.900002" />
+    <colval index="19" val="41.900002" />
+    <colval index="20" val="46.799999" />
+    <colval index="21" val="51.799999" />
+    <colval index="22" val="59.700001" />
+    <colval index="23" val="72.500000" />
+    <colval index="24" val="72.500000" />
+    <historysize>100</historysize>
+    <xidhash>0x6BBCABE3</xidhash>
+    <yidhash>0xCD0CD1DB</yidhash>
+    <zidhash>0xD3921EB0</zidhash>
+  </ADXHISTOGRAM>
+  <ADXHISTOGRAM id="INJECTORTIME" idhash="0x4D824AC3" title="INJECTOR TIME">
+    <rows>29</rows>
+    <cols>25</cols>
+    <xmin>0.000000</xmin>
+    <xmax>0.000000</xmax>
+    <ymin>0.000000</ymin>
+    <ymax>0.000000</ymax>
+    <rowval index="0" val="800.000000" />
+    <rowval index="1" val="1000.000000" />
+    <rowval index="2" val="1100.000000" />
+    <rowval index="3" val="1200.000000" />
+    <rowval index="4" val="1300.000000" />
+    <rowval index="5" val="1400.000000" />
+    <rowval index="6" val="1500.000000" />
+    <rowval index="7" val="1600.000000" />
+    <rowval index="8" val="1800.000000" />
+    <rowval index="9" val="2000.000000" />
+    <rowval index="10" val="2250.000000" />
+    <rowval index="11" val="2500.000000" />
+    <rowval index="12" val="2750.000000" />
+    <rowval index="13" val="3000.000000" />
+    <rowval index="14" val="3250.000000" />
+    <rowval index="15" val="3500.000000" />
+    <rowval index="16" val="3750.000000" />
+    <rowval index="17" val="4000.000000" />
+    <rowval index="18" val="4250.000000" />
+    <rowval index="19" val="4500.000000" />
+    <rowval index="20" val="5000.000000" />
+    <rowval index="21" val="5500.000000" />
+    <rowval index="22" val="6000.000000" />
+    <rowval index="23" val="7000.000000" />
+    <rowval index="24" val="8000.000000" />
+    <rowval index="25" val="9000.000000" />
+    <rowval index="26" val="10000.000000" />
+    <rowval index="27" val="11000.000000" />
+    <rowval index="28" val="12000.000000" />
+    <colval index="0" val="0.000000" />
+    <colval index="1" val="0.400000" />
+    <colval index="2" val="0.800000" />
+    <colval index="3" val="1.200000" />
+    <colval index="4" val="1.400000" />
+    <colval index="5" val="1.700000" />
+    <colval index="6" val="2.300000" />
+    <colval index="7" val="3.400000" />
+    <colval index="8" val="5.000000" />
+    <colval index="9" val="6.700000" />
+    <colval index="10" val="8.400000" />
+    <colval index="11" val="10.500000" />
+    <colval index="12" val="12.400000" />
+    <colval index="13" val="14.800000" />
+    <colval index="14" val="18.799999" />
+    <colval index="15" val="22.799999" />
+    <colval index="16" val="26.799999" />
+    <colval index="17" val="31.799999" />
+    <colval index="18" val="36.900002" />
+    <colval index="19" val="41.900002" />
+    <colval index="20" val="46.799999" />
+    <colval index="21" val="51.799999" />
+    <colval index="22" val="59.700001" />
+    <colval index="23" val="72.500000" />
+    <colval index="24" val="72.500000" />
+    <historysize>100</historysize>
+    <xidhash>0x6BBCABE3</xidhash>
+    <yidhash>0xCD0CD1DB</yidhash>
+    <zidhash>0xAF108E19</zidhash>
+  </ADXHISTOGRAM>
+  <ADXLISTVIEW id="LIVEDATA" idhash="0x402EB5AF" title="Live Data ">
+    <entrycount>16</entrycount>
+    <ADXLVENTRY entrytype="1" flags="0x00000001" title="---PARAMETER---" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x6BBCABE3" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x02D8349A" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xD3921EB0" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xCD66CE5B" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x8F2855F9" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xF60F27DD" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xAF108E19" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x4EF22E54" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x03C3CB91" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xA091A179" />
+    <ADXLVENTRY entrytype="0" itemidhash="0xFD97A650" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x03C3E531" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x8A3872C7" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x1DE6B2DB" />
+    <ADXLVENTRY entrytype="0" itemidhash="0x86263B2C" />
+  </ADXLISTVIEW>
+  <ADXMACRO id="K-LINE" idhash="0xF1FD65C2" title="K-line" basecmdflags="0x03" repeatcount="1">
+    <NODE commandID="K_CONNECT" repeatcount="1" />
+    <NODE commandID="DELAY2" repeatcount="1" />
+  </ADXMACRO>
+  <ADXMACRO id="DISCONNECT_COM" idhash="0xAE2E3BEB" title="disconnect_command" repeatcount="1">
+    <NODE commandID="K_DISCONNECT" repeatcount="1" />
+    <NODE commandID="TIME.SLEEP(.03" repeatcount="1" />
+  </ADXMACRO>
+  <ADXCSENDCOMMAND id="K_CONNECT" idhash="0xF54CB849" title="connect">
+    <bytestring size="0x4">2C544E23</bytestring>
+  </ADXCSENDCOMMAND>
+  <ADXCSENDCOMMAND id="K_DISCONNECT" idhash="0xF2BEB36F" title="disconnect">
+    <bytestring size="0x5">720500F198</bytestring>
+  </ADXCSENDCOMMAND>
+  <ADXMACRO id="MONITOR" idhash="0xEFCE2DD1" title="Monitor All" repeatcount="1">
+    <NODE commandID="TABLE_16" repeatcount="1" />
+    <NODE commandID="TIME.SLEEP(.03" repeatcount="1" />
+    <NODE commandID="LISTEN16" repeatcount="1" />
+    <NODE commandID="TABLE_20" repeatcount="1" />
+    <NODE commandID="TIME.SLEEP(.03" repeatcount="1" />
+    <NODE commandID="LISTEN_20" repeatcount="1" />
+  </ADXMACRO>
+  <ADXCSENDCOMMAND id="TABLE_16" idhash="0xA642B882" title="Table_16">
+    <bytestring size="0x5">7205711701</bytestring>
+  </ADXCSENDCOMMAND>
+  <ADXLOOKUPTABLE id="L02" idhash="0xCD501DDB" title="TPS">
+    <inputtype>1</inputtype>
+    <outputtype>3</outputtype>
+    <lookupmode>0</lookupmode>
+    <entrycount>4</entrycount>
+    <tableentry input="0.000000" output="0.000000" />
+    <tableentry input="169.000000" output="29.821199" />
+    <tableentry input="170.000000" output="30.000000" />
+    <tableentry input="255.000000" output="90.000000" />
+  </ADXLOOKUPTABLE>
+  <ADXVALUE id="RPM" idhash="0xCD0CD1DB" title="RPM">
+    <flags>0x10000</flags>
+    <parentcmdidhash>0x3C7892FA</parentcmdidhash>
+    <units>RPM</units>
+    <packetoffset>0x04</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="0.000000" high="15000.000000" />
+    <alarms low="0.000000" high="10000.000000" />
+    <digcount>0</digcount>
+    <outputtype>3</outputtype>
+    <datatype>6</datatype>
+    <unittype>4</unittype>
+    <MATH equation="X">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="TPSANGLE" idhash="0x6BBCABE3" title="TPS (%)">
+    <flags>0x10000</flags>
+    <parentcmdidhash>0x3C7892FA</parentcmdidhash>
+    <units>%</units>
+    <packetoffset>0x07</packetoffset>
+    <range low="0.000000" high="100.000000" />
+    <alarms low="0.000000" high="90.000000" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <datatype>57</datatype>
+    <unittype>67</unittype>
+    <MATH equation="X*.5">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="ECT_SENSOR_VOL" idhash="0xFD97A650" title="ECT(V)">
+    <parentcmdidhash>0x3C7892FA</parentcmdidhash>
+    <units>V</units>
+    <packetoffset>0x08</packetoffset>
+    <range low="0.000000" high="255.000000" />
+    <alarms low="0.000000" high="255.000000" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <datatype>13</datatype>
+    <unittype>32</unittype>
+    <MATH equation="X*.5">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="TP_SENSOR_VOLT" idhash="0x03C3CB91" title="TPS(V)">
+    <parentcmdidhash>0x3C7892FA</parentcmdidhash>
+    <units>V</units>
+    <packetoffset>0x06</packetoffset>
+    <range low="0.000000" high="255.000000" />
+    <alarms low="0.000000" high="255.000000" />
+    <digcount>2</digcount>
+    <outputtype>3</outputtype>
+    <datatype>57</datatype>
+    <unittype>32</unittype>
+    <MATH equation="(X/255)*4.98">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="ECTSENSOR" idhash="0x8F2855F9" title="ECT(C)">
+    <flags>0x10000</flags>
+    <parentcmdidhash>0x3C7892FA</parentcmdidhash>
+    <units>Deg.C</units>
+    <packetoffset>0x09</packetoffset>
+    <range low="0.000000" high="180.000000" />
+    <alarms low="0.000000" high="100.000000" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <datatype>13</datatype>
+    <unittype>15</unittype>
+    <MATH equation="X-40">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="BATTERY_V" idhash="0x8A3872C7" title="BATTERY(V)">
+    <parentcmdidhash>0x3C7892FA</parentcmdidhash>
+    <units>V</units>
+    <packetoffset>0x0E</packetoffset>
+    <range low="0.000000" high="16.000000" />
+    <alarms low="0.000000" high="14.000000" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <datatype>66</datatype>
+    <unittype>32</unittype>
+    <MATH equation="X/10">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="INJECTOR" idhash="0x02D8349A" title="INJ (ms)">
+    <flags>0x10000</flags>
+    <parentcmdidhash>0x3C7892FA</parentcmdidhash>
+    <units>mS</units>
+    <packetoffset>0x0F</packetoffset>
+    <sizeinbits>16</sizeinbits>
+    <range low="0.000000" high="18.000000" />
+    <alarms low="1.144000" high="17.500000" />
+    <digcount>3</digcount>
+    <outputtype>3</outputtype>
+    <datatype>51</datatype>
+    <unittype>85</unittype>
+    <MATH equation="X*.003921">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="SPARKADVANCE" idhash="0xD3921EB0" title="SPARK (?)">
+    <flags>0x10000</flags>
+    <parentcmdidhash>0x3C7892FA</parentcmdidhash>
+    <units>Deg</units>
+    <packetoffset>0x11</packetoffset>
+    <range low="0.000000" high="65.000000" />
+    <alarms low="0.000000" high="63.500000" />
+    <digcount>1</digcount>
+    <outputtype>3</outputtype>
+    <datatype>39</datatype>
+    <unittype>23</unittype>
+    <MATH equation="(X *0.5)-64">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="O2_SENSOR_VOLT" idhash="0x03C3E531" title="O2(V)">
+    <flags>0x10000</flags>
+    <parentcmdidhash>0x8F5F6467</parentcmdidhash>
+    <units>V</units>
+    <packetoffset>0x04</packetoffset>
+    <range low="0.000000" high="1.000000" />
+    <alarms low="0.330000" high="0.800000" />
+    <digcount>3</digcount>
+    <outputtype>3</outputtype>
+    <datatype>58</datatype>
+    <unittype>32</unittype>
+    <MATH equation="X/753.75*14.7">
+      <VAR varID="X" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="AFR_1" idhash="0x4EF22E54" title="AFR">
+    <flags>0x10000</flags>
+    <parentcmdidhash>0x8F5F6467</parentcmdidhash>
+    <packetoffset>0x04</packetoffset>
+    <range low="8.000000" high="20.000000" />
+    <alarms low="11.500000" high="16.000000" />
+    <digcount>2</digcount>
+    <outputtype>3</outputtype>
+    <datatype>30</datatype>
+    <unittype>21</unittype>
+    <MATH equation="(x*(-0.17857)+20)">
+      <VAR varID="x" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXVALUE id="STFT_1" idhash="0xF60F27DD" title="STFT">
+    <flags>0x10000</flags>
+    <parentcmdidhash>0x8F5F6467</parentcmdidhash>
+    <units>-</units>
+    <packetoffset>0x05</packetoffset>
+    <range low="0.770000" high="1.220000" />
+    <alarms low="0.997000" high="0.999000" />
+    <digcount>3</digcount>
+    <outputtype>3</outputtype>
+    <datatype>46</datatype>
+    <unittype>67</unittype>
+    <MATH equation="(x/128)*0.998">
+      <VAR varID="x" type="native" />
+    </MATH>
+  </ADXVALUE>
+  <ADXLOOKUPTABLE id="L01" idhash="0xCD50077B" title="CTS">
+    <inputtype>1</inputtype>
+    <outputtype>3</outputtype>
+    <lookupmode>0</lookupmode>
+    <entrycount>16</entrycount>
+    <tableentry input="0.000000" output="125.000000" />
+    <tableentry input="16.000000" output="125.000000" />
+    <tableentry input="32.000000" output="125.000000" />
+    <tableentry input="48.000000" output="78.600006" />
+    <tableentry input="64.000000" output="59.200001" />
+    <tableentry input="80.000000" output="47.500000" />
+    <tableentry input="96.000000" output="37.900002" />
+    <tableentry input="112.000000" output="29.500000" />
+    <tableentry input="128.000000" output="22.000000" />
+    <tableentry input="144.000000" output="14.000000" />
+    <tableentry input="160.000000" output="6.200000" />
+    <tableentry input="176.000000" output="-1.800000" />
+    <tableentry input="192.000000" output="-11.800000" />
+    <tableentry input="208.000000" output="-28.700001" />
+    <tableentry input="224.000000" output="-55.000000" />
+    <tableentry input="240.000000" output="-55.000000" />
+  </ADXLOOKUPTABLE>
+  <ADXCSENDCOMMAND id="TABLE_20" idhash="0xA641F1A2" title="Table_20">
+    <bytestring size="0x5">72057120F8</bytestring>
+  </ADXCSENDCOMMAND>
+  <ADXCLISTENPACKET id="LISTEN16" idhash="0x3C7892FA" title="Listen_16" flags="0x00000005">
+    <listentimeout>100</listentimeout>
+    <packetbodylength>29</packetbodylength>
+    <packetoffsetinbody>5</packetoffsetinbody>
+    <packetsize>24</packetsize>
+  </ADXCLISTENPACKET>
+  <ADXCLISTENPACKET id="LISTEN_20" idhash="0x8F5F6467" title="Listen_20" flags="0x00000005">
+    <listentimeout>100</listentimeout>
+    <packetbodylength>13</packetbodylength>
+    <packetoffsetinbody>5</packetoffsetinbody>
+    <packetsize>8</packetsize>
+  </ADXCLISTENPACKET>
+  <ADXCLISTENSILENCE id="TIME.SLEEP(.03" idhash="0x48426751" title="Time.sleep(.03)">
+    <silencelen>0</silencelen>
+    <totaltimeout>30</totaltimeout>
+  </ADXCLISTENSILENCE>
+  <ADXCLISTENSILENCE id="DELAY2" idhash="0x058A5D7D" title="delay2">
+    <silencelen>0</silencelen>
+    <totaltimeout>1500</totaltimeout>
+  </ADXCLISTENSILENCE>
+</ADXFORMAT>

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#000000">
+<title>Nui Racing</title>
+<style>
+/*@CSS@*/
+</style>
+</head>
+<body data-page="home">
+<div id="stage"><div id="app">
+
+  <!-- ===== แถบบน ===== -->
+  <header id="top">
+    <button id="btnBack" aria-label="กลับ"><span data-ic="back2"></span></button>
+    <svg class="logo" viewBox="0 0 290 52" aria-label="Nui Racing">
+      <defs><linearGradient id="lgR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3b4a"/><stop offset="1" stop-color="#d1001a"/></linearGradient></defs>
+      <g transform="translate(205 0) skewX(-18)">
+        <rect x="0" y="2" width="86" height="5.5" fill="#e10a1f"/><rect x="0" y="7.5" width="86" height="5.5" fill="#fff"/>
+        <rect x="0" y="13" width="86" height="8" fill="#2236c8"/><rect x="0" y="21" width="86" height="5.5" fill="#fff"/><rect x="0" y="26.5" width="86" height="5.5" fill="#e10a1f"/>
+      </g>
+      <text x="4" y="42" font-family="Arial Black,Impact,system-ui,sans-serif" font-weight="900" font-style="italic" font-size="38" fill="#fff" stroke="#000" stroke-width="1" paint-order="stroke">Nui</text>
+      <text x="78" y="44" font-family="Arial Black,Impact,system-ui,sans-serif" font-weight="900" font-style="italic" font-size="39" fill="url(#lgR)" stroke="#fff" stroke-width="1.2" paint-order="stroke">Racing</text>
+      <path d="M78 49 Q150 40 240 46" stroke="#e10a1f" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div class="ttl" id="ttl"></div>
+
+    <div class="topR" id="topR-home">
+      <i id="ecuDot"></i><span id="ecuTxt">ECU : --</span>
+      <span class="sep"></span>
+      <span class="kline"><span data-ic="car"></span>K-Line</span>
+      <span class="ic-bt" id="icLink"><span class="ico" data-ic="wifi"></span></span>
+      <span class="ic-gps" id="icGps"><span class="ico" data-ic="nav"></span></span>
+      <span id="clock">--:--</span>
+      <button class="gearBtn" data-go="settings" aria-label="ตั้งค่า"><span data-ic="gear"></span></button>
+    </div>
+    <div class="topR" id="topR-af"><div class="afhead">RPM <b class="y" id="afRpm">0</b> <span style="margin:0 10px">|</span> TPS <b class="g" id="afTps">0.0%</b></div></div>
+    <div class="topR" id="topR-drive">
+      <div class="recPill idle" id="recPill"><i></i><span>REC</span></div>
+      <button class="stopBtn" id="recStop">หยุด</button>
+    </div>
+  </header>
+
+  <main id="views">
+
+    <!-- ===== HOME ===== -->
+    <section class="view on" id="v-home"><div class="home">
+      <div class="t-dial"><svg id="dialSvg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="ctr"><div class="rpmv num" id="hRpm">0</div><div class="rpml">RPM</div><div class="wot" id="hWot"><span>WOT</span></div></div></div>
+      <div class="tile t-gps"><div class="tl"><span data-ic="sat"></span>GPS Speed</div><div class="tv"><span class="num c-w" id="hSpd">--</span><small>km/h</small></div></div>
+      <div class="tile t-af"><div class="tl c-w"><span data-ic="fuel" style="color:#ffd400"></span>AF</div><div class="tv"><span class="num c-green" id="hAf">--</span></div></div>
+      <div class="tile t-tps"><div class="tl"><span data-ic="tps" style="color:#ffd400"></span>TPS</div><div class="tv"><span class="num c-yel" id="hTps">--</span><small style="color:#ffd400">%</small></div></div>
+      <div class="tile t-map"><div class="tl"><span data-ic="map" style="color:#37b8ff"></span>MAP</div><div class="tv"><span class="num c-w" id="hMap">--</span><small>kPa</small></div></div>
+      <div class="tile t-eot"><div class="tl"><span data-ic="therm" style="color:#ff2a3a"></span>EOT</div><div class="tv"><span class="num c-w" id="hEot">--</span><small>°C</small></div></div>
+      <div class="tile t-heat" id="tHeat"><div class="tl"><span data-ic="therm" style="color:#ff2a3a"></span>ความร้อนเครื่อง</div><div class="tv"><span class="num c-w" id="hEct">--</span><small>°C</small></div></div>
+      <div class="tile t-lt"><div class="tl"><span data-ic="pulse" style="color:#36f902"></span>LTFT</div><div class="tv"><span class="num c-green" id="hLt">--</span></div></div>
+      <div class="tile t-st"><div class="tl"><span data-ic="pulse" style="color:#39cdfc"></span>STFT</div><div class="tv"><span class="num c-cyan" id="hSt">--</span></div></div>
+      <div class="tile t-spk"><div class="tl"><span data-ic="plug" style="color:#ffd400"></span>องศาจุดระเบิด</div><div class="tv"><span class="num c-w" id="hSpk">--</span><small>°</small></div></div>
+      <div class="tile t-inj"><div class="tl"><span data-ic="inj" style="color:#ffd400"></span>องศาหัวฉีด</div><div class="tv"><span class="num c-w" id="hInj">--</span><small>µs</small></div></div>
+      <div class="tile t-mode" id="tMode"><div class="tl"><span data-ic="chip" style="color:#d608f7"></span>MODE</div><div class="tv"><span class="num c-purp" id="hMode" style="font-size:40px">--</span></div></div>
+    </div></section>
+
+    <!-- ===== AF MAP ===== -->
+    <section class="view" id="v-afmap"><div class="split">
+      <div class="side" id="afSide">
+        <button class="sb on" data-af="table">AF Table</button>
+        <button class="sb" data-af="tps">TPS Graph</button>
+        <button class="sb" data-af="rpm">RPM Graph</button>
+        <button class="sb" data-af="3d">3D Map</button>
+        <div class="sp"></div>
+        <div class="mini">
+          <div class="chips" id="afKind"><button class="chip on" data-k="afr">AF</button><button class="chip" data-k="inj">INJ</button><button class="chip" data-k="igt">IGT</button></div>
+          <button class="btn sm red" id="afRec"><span data-ic="rec"></span><span id="afRecT">REC</span></button>
+          <button class="btn sm" id="afSave">บันทึกแมพ</button>
+          <button class="btn sm ghost" id="afClr">ล้างแมพ</button>
+          <div class="chips" id="afZoomRow"><button class="chip" id="afZm">ซูม −</button><button class="chip" id="afZp">ซูม +</button><button class="chip on" id="afFol">ตามเคอร์เซอร์</button></div>
+        </div>
+      </div>
+      <div class="main">
+        <div class="afwrap" id="afTable"></div>
+        <div class="chartBox" id="afChartBox" style="display:none"><div class="pickrow" id="afPick"></div><canvas id="afCv"></canvas></div>
+        <div class="afnote" id="afNote"></div>
+      </div>
+    </div></section>
+
+    <!-- ===== DTC ===== -->
+    <section class="view" id="v-dtc"><div class="split">
+      <div class="side" id="dtcSide">
+        <button class="sb on" data-dt="dtc">DTC</button>
+        <button class="sb" data-dt="sens">Sensors</button>
+        <button class="sb" data-dt="ft">Fuel Trim</button>
+        <button class="sb" data-dt="o2">O2 Graph</button>
+      </div>
+      <div class="main" id="dtcPane">
+        <div class="dtcmain" id="dtcTab-dtc">
+          <div class="box">
+            <div class="dtctop">
+              <div class="dtcalert" id="dtcAlert"><span data-ic="warn"></span><span id="dtcAlertT">ยังไม่ได้อ่านรหัส</span></div>
+              <div class="dtcbtns"><button class="btn sm ghost" id="dtcRead"><span data-ic="refresh"></span>อ่านรหัส</button><button class="btn" id="dtcClear"><span data-ic="trash"></span>ล้าง DTC</button></div>
+            </div>
+            <div class="dtclist" id="dtcList"></div>
+          </div>
+          <div class="box rt">
+            <h4><span data-ic="check"></span>สถานะเซ็นเซอร์ (Realtime)</h4>
+            <div class="rtgrid">
+              <div class="rtcard">
+                <div class="rtrow"><span>O2 Sensor</span><span><span class="num" id="rO2">--</span><small>V</small></span></div>
+                <div class="rtrow"><span>ECT</span><span><span class="num" id="rEct">--</span><small>°C</small></span></div>
+                <div class="rtrow"><span>IAT</span><span><span class="num" id="rIat">--</span><small>°C</small></span></div>
+              </div>
+              <div class="rtcard">
+                <div class="rtrow"><span>MAP</span><span><span class="num" id="rMap">--</span><small>kPa</small></span></div>
+                <div class="rtrow"><span>Battery</span><span><span class="num" id="rBat">--</span><small>V</small></span></div>
+                <div class="rtrow"><span>Fuel Pump</span><span><span class="num" id="rPmp">--</span></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dtcmain" id="dtcTab-sens" style="display:none"><div class="box" style="flex:1;overflow:auto" id="dtcSens"></div></div>
+        <div class="dtcmain" id="dtcTab-ft" style="display:none"><div class="chartBox"><canvas id="ftCv"></canvas></div><div class="afnote"><span class="legend"><span><i style="background:#36f902"></i>LTFT</span><span><i style="background:#39cdfc"></i>STFT</span></span><span id="ftNow"></span></div></div>
+        <div class="dtcmain" id="dtcTab-o2" style="display:none"><div class="chartBox"><canvas id="o2Cv"></canvas></div><div class="afnote"><span class="legend"><span><i style="background:#ffe500"></i>O2 (V)</span><span><i style="background:#39cdfc"></i>AF</span></span><span id="o2Now"></span></div></div>
+      </div>
+    </div></section>
+
+    <!-- ===== SENSORS ===== -->
+    <section class="view" id="v-sensors"><div class="sgrid" id="sGrid"></div></section>
+
+    <!-- ===== ไล่รถ ===== -->
+    <section class="view" id="v-drive"><div class="drv">
+      <div class="tabs" id="drvTabs"><button class="tabb on" data-dv="run">ไล่รถ</button><button class="tabb" data-dv="graph">กราฟ</button><button class="tabb" data-dv="sum">สรุปอาการ</button></div>
+      <div class="drvbody on" id="dv-run">
+        <div class="stats">
+          <div class="stat"><span data-ic="flag" style="color:#ffd400"></span><div><div class="l">ความเร็วสูงสุด</div><div class="v num c-yel"><span id="dMaxSpd">--</span><small>km/h</small></div></div></div>
+          <div class="stat"><span data-ic="dial" style="color:#ff9a1f"></span><div><div class="l">RPM สูงสุด</div><div class="v num c-yel"><span id="dMaxRpm">--</span><small>rpm</small></div></div></div>
+          <div class="stat"><span data-ic="pulse" style="color:#39cdfc"></span><div><div class="l">AF เฉลี่ย</div><div class="v num c-cyan"><span id="dAvgAf">--</span></div></div></div>
+          <div class="stat"><span data-ic="therm" style="color:#ff2a3a"></span><div><div class="l">อุณหภูมิสูงสุด</div><div class="v num c-red"><span id="dMaxT">--</span><small>°C</small></div></div></div>
+        </div>
+        <div class="chartBox"><canvas id="drvCv"></canvas></div>
+      </div>
+      <div class="drvbody" id="dv-graph">
+        <div class="chartBox"><div class="tgl" id="gTgl"></div><canvas id="drvCv2"></canvas></div>
+      </div>
+      <div class="drvbody" id="dv-sum"><div class="sumwrap" id="sumWrap"></div></div>
+    </div></section>
+
+    <!-- ===== วัดความเร็ว GPS ===== -->
+    <section class="view" id="v-speed"><div class="spd">
+      <div class="spdL">
+        <div class="spdBig"><span class="num" id="spV">--</span><small id="spU">km/h</small></div>
+        <div class="spdRow"><div><div class="l">ระยะ</div><div class="num" id="spD">0</div></div><div><div class="l">เวลา</div><div class="num" id="spT">0.00</div></div></div>
+        <div class="spdSt" id="spSt">GPS: --</div>
+        <div class="chips" id="spUnit"><button class="chip" data-u="kmh">km/h</button><button class="chip" data-u="ms">m/s</button><button class="chip" data-u="fts">ft/s</button><button class="chip" data-u="mph">mph</button></div>
+        <div class="chips" id="spDU"><button class="chip" data-du="m">เมตร (m)</button><button class="chip" data-du="ft">ฟุต (ft)</button></div>
+        <div class="chips" id="spMode"><button class="chip" data-md="stand">ออกตัวจากหยุดนิ่ง</button><button class="chip" data-md="roll">เริ่มทันที (ฟุตต่อฟุต)</button></div>
+        <div class="spdBtns"><button class="btn grn" id="spGo">เริ่มวัด</button><button class="btn ghost" id="spRst">รีเซ็ต</button></div>
+      </div>
+      <div class="spdR">
+        <div class="gpsCard" id="spGps"></div>
+        <div class="spdTbl" id="spTbl"></div>
+        <div class="spdHist" id="spHist"></div>
+      </div>
+    </div></section>
+
+    <!-- ===== แฟลช ECU ===== -->
+    <section class="view" id="v-flash"><div class="opts" id="flashBody" style="display:flex"></div></section>
+
+    <!-- ===== แก้ไขรอม (Tune) ===== -->
+    <section class="view" id="v-tune"><div class="tn" id="tuneBody">
+      <div id="tnTop"></div>
+      <div class="tnMain"><div class="tnL"><input id="tnSearch" type="text" placeholder="ค้นหารายการ…" autocomplete="off" autocapitalize="off"><div id="tnList"></div></div><div class="tnR" id="tnEd"></div></div>
+      <input type="file" id="tuneBinF" style="display:none"><input type="file" id="tuneXdfF" style="display:none"><input type="file" id="tuneCmpF" style="display:none">
+    </div></section>
+
+    <!-- ===== ตั้งค่า ===== -->
+    <section class="view" id="v-settings">
+      <div class="slist" id="setList">
+        <button class="srowbtn" data-set="ui"><span class="ic"><span data-ic="gear"></span></span><span class="t">ตั้งค่าการแสดงผล (UI)</span><span class="ch" data-ic="chev"></span></button>
+        <button class="srowbtn" data-set="log"><span class="ic"><span data-ic="sliders"></span></span><span class="t">ตั้งค่าการเก็บข้อมูล / Log</span><span class="ch" data-ic="chev"></span></button>
+        <button class="srowbtn" data-set="veh"><span class="ic"><span data-ic="car"></span></span><span class="t">เลือกโมเดลรถ / โปรโตคอล</span><span class="ch" data-ic="chev"></span></button>
+        <button class="srowbtn" data-set="conn"><span class="ic" style="color:#1e8bff"><span data-ic="wifi"></span></span><span class="t">การเชื่อมต่อ ECU / เกจ (Wi-Fi)</span><span class="ch" data-ic="chev"></span></button>
+        <button class="srowbtn" data-set="alert"><span class="ic" style="color:#1e90ff"><span data-ic="bell"></span></span><span class="t">แจ้งเตือน (เตือนความร้อน/น้ำมันหนา)</span><span class="ch" data-ic="chev"></span></button>
+        <button class="srowbtn" data-set="fw"><span class="ic" style="color:#2cf53a"><span data-ic="gear"></span></span><span class="t">เฟิร์มแวร์เกจ / อัปเดต OTA</span><span class="ch" data-ic="chev"></span></button>
+        <button class="srowbtn" data-set="logo"><span class="ic" style="color:#ffb020"><span data-ic="gear"></span></span><span class="t">โลโก้หน้าบูตของเกจ</span><span class="ch" data-ic="chev"></span></button>
+        <button class="srowbtn" data-set="rom"><span class="ic" style="color:#ff5a5a"><span data-ic="gear"></span></span><span class="t">รอม ECU (ดูด/อัด) + ช่องไฟล์ 4 ช่อง</span><span class="ch" data-ic="chev"></span></button>
+        <button class="srowbtn" data-set="about"><span class="ic" style="color:#1e90ff"><span data-ic="info"></span></span><span class="t">เกี่ยวกับแอป</span><span class="ch" data-ic="chev"></span></button>
+      </div>
+      <div class="opts" id="setOpts" style="display:none"></div>
+      <input type="file" id="lgFile" accept="image/*" style="display:none">
+      <input type="file" id="romFile" style="display:none">
+      <input type="file" id="fwFile" style="display:none">
+    </section>
+
+  </main>
+
+  <!-- ===== แถบเมนูล่าง ===== -->
+  <nav id="nav">
+    <button class="nb on" data-go="home"><span data-ic="home"></span>Home</button>
+    <button class="nb" data-go="afmap"><span data-ic="bars"></span>AF Map</button>
+    <button class="nb" data-go="dtc"><span data-ic="warn"></span>DTC<span class="badge" id="dtcBadge">0</span></button>
+    <button class="nb" data-go="sensors"><span data-ic="pulse"></span>Sensors</button>
+    <button class="nb" data-go="drive"><span data-ic="car"></span>ไล่รถ</button>
+    <button class="nb" data-go="speed"><span data-ic="nav"></span>วัดความเร็ว</button>
+    <button class="nb" data-go="flash"><span data-ic="chip"></span>แฟลช</button>
+    <button class="nb" data-go="settings"><span data-ic="gear"></span>ตั้งค่า</button>
+  </nav>
+
+  <div id="alertbar"></div>
+  <div id="banner"><span id="banMsg"></span><button id="banBtn">ลองใหม่</button><button id="banSim" style="background:#233">โหมดจำลอง</button></div>
+  <div id="toast"></div>
+  <div id="blePk"><div class="box">
+    <div class="hd"><b>เลือกเกจ (บลูทูธ)</b><span id="bpSt">กำลังสแกน…</span></div>
+    <div class="hint">ไม่ต้องจับคู่ในตั้งค่ามือถือ และไม่ต้องใส่รหัส — แตะ “เชื่อมต่อ” ที่เกจของคุณได้เลย</div>
+    <div class="lst" id="bpList"></div>
+    <div class="btns"><button class="btn sm ghost" id="bpAll">แสดงทุกอุปกรณ์</button><button class="btn sm" id="bpScan">สแกนใหม่</button><button class="btn sm ghost" id="bpClose">ปิด</button></div>
+  </div></div>
+  <div id="modal"><div class="box"><div class="msg" id="mdMsg"></div><div class="btns"><button class="btn ghost" id="mdNo">ยกเลิก</button><button class="btn red" id="mdYes">ยืนยัน</button></div></div></div>
+</div></div>
+<script>
+/*@JS@*/
+</script>
+</body>
+</html>
