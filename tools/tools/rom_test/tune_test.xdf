@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<XDFFORMAT version="1.60">
+  <XDFHEADER>
+    <deftitle>Test</deftitle>
+    <DEFAULTS datasizeinbits="8" sigdigits="2" outputtype="1" signed="0" lsbfirst="0" float="0" />
+    <CATEGORY index="0" name="ตารางจูน" />
+  </XDFHEADER>
+  <XDFTABLE uniqueid="0x10" flags="0x0">
+    <title>TPS (ตารางองศาเปิดคันเร่ง)</title>
+    <CATEGORYMEM index="0" category="1" />
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x100" mmedelementsizebits="8" mmedrowcount="25" mmedcolcount="1" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <decimalpl>2</decimalpl>
+      <MATH equation="X*0.35"><VAR id="X" /></MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x11" flags="0x0">
+    <title>RPM (ตารางรอบเครื่อง)</title>
+    <CATEGORYMEM index="0" category="1" />
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x200" mmedelementsizebits="8" mmedrowcount="29" mmedcolcount="1" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <decimalpl>2</decimalpl>
+      <MATH equation="X*50"><VAR id="X" /></MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x12" flags="0x0">
+    <title>Fuel ตารางน้ำมัน 1-4</title>
+    <CATEGORYMEM index="0" category="1" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <indexcount>25</indexcount>
+      <embedinfo type="3" linkobjid="0x10" />
+      <MATH equation="X"><VAR id="X" /></MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="8" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <indexcount>29</indexcount>
+      <embedinfo type="3" linkobjid="0x11" />
+      <MATH equation="X"><VAR id="X" /></MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x400" mmedelementsizebits="8" mmedrowcount="29" mmedcolcount="25" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <decimalpl>2</decimalpl>
+      <MATH equation="X"><VAR id="X" /></MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x13" flags="0x0">
+    <title>Ignition 1-4 (องศาไฟเกียร์ 1-4)</title>
+    <CATEGORYMEM index="0" category="1" />
+    <XDFAXIS id="x" uniqueid="0x0"><indexcount>25</indexcount><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0"><indexcount>29</indexcount><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0xA00" mmedelementsizebits="8" mmedrowcount="29" mmedcolcount="25" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <decimalpl>2</decimalpl>
+      <MATH equation="X"><VAR id="X" /></MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+</XDFFORMAT>
